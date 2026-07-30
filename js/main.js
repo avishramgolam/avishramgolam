@@ -180,9 +180,10 @@
     if (!el) return;
     var roles = [
       'Computer Science Educator',
-      'Social Entrepreneur',
+      'AI for Education Specialist',
       'Founder of Appran.mu & ATVIS',
       'AI & Robotics Researcher',
+      'Social Entrepreneur',
       'Hobbyist Photographer'
     ];
 
@@ -339,12 +340,14 @@
 
     var commands = [
       { label: 'Home', href: base + '#home' },
+      { label: 'AI for Education', href: base + '#ai-education' },
       { label: 'About', href: base + '#about' },
       { label: 'Projects', href: base + '#projects' },
       { label: 'Experience', href: base + '#experience' },
       { label: 'Education', href: base + '#education' },
       { label: 'Skills', href: base + '#skills' },
       { label: 'Achievements', href: base + '#achievements' },
+      { label: 'FAQ', href: base + '#faq' },
       { label: 'Photography', href: 'photography.html' },
       { label: 'Contact', href: base + '#contact' },
       { label: 'Toggle theme', href: '__theme__' },

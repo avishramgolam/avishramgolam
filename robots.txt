@@ -1,0 +1,7 @@
+# robots.txt — avishramgolam.github.io/avishramgolam
+# Update the Sitemap URL below if you move the site to a custom domain.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://avishramgolam.github.io/avishramgolam/sitemap.xml

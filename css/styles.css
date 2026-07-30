@@ -287,6 +287,81 @@ code { font-family: var(--font-mono); background: var(--bg-alt); padding: .1em .
 html.js .reveal { opacity: 0; transform: translateY(24px); }
 html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
 
+.section-lede {
+  max-width: 700px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin: -12px 0 40px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb { padding: 20px 0 0; font-size: .85rem; color: var(--text-muted); }
+.breadcrumb ol { display: flex; gap: 8px; flex-wrap: wrap; }
+.breadcrumb li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
+.breadcrumb a { color: var(--accent); font-weight: 600; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* ---------- AI for Education pillars ---------- */
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.pillar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--accent); }
+.pillar-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  color: var(--accent-2);
+  margin-bottom: 16px;
+}
+.pillar-card h3 { margin: 0 0 10px; font-size: 1.12rem; }
+.pillar-card p { color: var(--text-muted); margin: 0; font-size: .95rem; }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 22px;
+  transition: border-color var(--transition);
+}
+.faq-item[open] { border-color: var(--accent); }
+.faq-item summary {
+  cursor: pointer;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.faq-item > p {
+  margin: 0;
+  padding: 0 0 20px;
+  color: var(--text-muted);
+  font-size: .95rem;
+  max-width: 68ch;
+}
+.faq-item > p a { color: var(--accent); font-weight: 600; }
+.faq-item > p a:hover { text-decoration: underline; }
+
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
 .about-text p { color: var(--text-muted); margin: 0 0 16px; }
