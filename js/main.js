@@ -350,6 +350,8 @@
       { label: 'FAQ', href: base + '#faq' },
       { label: 'Photography', href: 'photography.html' },
       { label: 'Contact', href: base + '#contact' },
+      { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/avishramgolam/' },
+      { label: 'GitHub profile', href: 'https://github.com/avishramgolam' },
       { label: 'Toggle theme', href: '__theme__' },
       { label: 'Copy email address', href: '__copy__' }
     ];
@@ -377,26 +379,43 @@
         var c = $('#copyEmailBtn');
         if (c) c.click();
         else { navigator.clipboard && navigator.clipboard.writeText('avishramgolam@gmail.com'); showToast('Email copied to clipboard ✅'); }
+      } else if (/^https?:\/\//.test(cmd.href)) {
+        /* External profiles open in a new tab so the site stays put. */
+        window.open(cmd.href, '_blank', 'noopener,noreferrer');
       } else {
         window.location.href = cmd.href;
       }
     }
 
+    var lastFocused = null;
+
     function open() {
+      lastFocused = document.activeElement;
       palette.classList.add('open');
       palette.setAttribute('aria-hidden', 'false');
       input.value = '';
       filtered = commands.slice();
       activeIndex = 0;
       render();
-      setTimeout(function () { input.focus(); }, 10);
       document.body.style.overflow = 'hidden';
+      /* The .open class makes the palette visible synchronously, so focus lands
+         on the first try; the rAF is belt-and-braces for slower paints. */
+      input.focus();
+      if (document.activeElement !== input) {
+        requestAnimationFrame(function () { input.focus(); });
+      }
     }
 
     function close() {
       palette.classList.remove('open');
       palette.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      /* Never leave focus inside a hidden dialog. */
+      input.blur();
+      if (lastFocused && typeof lastFocused.focus === 'function' && lastFocused !== input) {
+        lastFocused.focus();
+      }
+      lastFocused = null;
     }
 
     document.addEventListener('keydown', function (e) {

@@ -21,4 +21,8 @@ Hello there! 👋 I'm Avish Ramgolam, a committed high school teacher at Keats C
 
 ## Collaboration & Contact
 
-I am always excited to collaborate on projects that aim to enhance the inclusivity and accessibility of education. If you're interested in collaborating or just want to chat, feel free to reach out to me at [avishramgolam@gmail.com](mailto:avishramgolam@gmail.com) or connect with me on [LinkedIn](www.linkedin.com/in/avishramgolam).
+I am always excited to collaborate on projects that aim to enhance the inclusivity and accessibility of education. If you're interested in collaborating or just want to chat, feel free to reach out to me at [avishramgolam@gmail.com](mailto:avishramgolam@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/avishramgolam/).
+
+## Website
+
+My portfolio lives at **[www.avishramgolam.com](https://www.avishramgolam.com/)** — a lightweight, dependency-free static site in this repository (`index.html`, `photography.html`, `css/`, `js/`).

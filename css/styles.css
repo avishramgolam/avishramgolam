@@ -529,6 +529,23 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--border); padding: 32px 0; }
 .footer-inner { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; color: var(--text-muted); font-size: .85rem; }
+
+.social-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: transform var(--transition), color var(--transition), border-color var(--transition);
+}
+.social-links a:hover { transform: translateY(-2px); color: var(--accent); border-color: var(--accent); }
+.social-links svg { flex-shrink: 0; }
 .footer-hint { font-size: .78rem; opacity: .75; }
 kbd {
   font-family: var(--font-mono);
@@ -585,9 +602,17 @@ kbd {
   padding-top: 12vh;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 180ms ease, visibility 180ms ease;
+  /* visibility is a discrete property — transitioning it would keep the computed
+     value `hidden` for the whole duration, so the search input could not take
+     focus on open. Flip it instantly on open, and delay it on close so the
+     fade-out stays visible. */
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
 }
-.command-palette.open { visibility: visible; opacity: 1; }
+.command-palette.open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 180ms ease, visibility 0s linear 0s;
+}
 .command-palette-backdrop { position: absolute; inset: 0; background: rgba(10, 10, 16, 0.55); backdrop-filter: blur(2px); }
 .command-palette-box {
   position: relative;
