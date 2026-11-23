@@ -6,11 +6,10 @@
 
 <!-- ============================ PRIMARY SEO ============================ -->
 <title>Photography Portfolio — Avish Ramgolam</title>
-<meta name="description" content="Photography by Avish Ramgolam — landscape, street, portrait and macro work from Mauritius. Winner of the Insight Photography Contest (2009).">
+<meta name="description" content="Photography by Avish Ramgolam — coastline, street and nature work from Mauritius. Winner of the Insight Photography Contest (2009).">
 <link rel="canonical" href="https://www.avishramgolam.com/photography.html">
 <meta name="author" content="Avish Ramgolam">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="keywords" content="Avish Ramgolam photography, Mauritius photography, landscape photography Mauritius, street photography, Insight Photography Contest, Souillac photography">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#6366f1">
 
@@ -18,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avish Ramgolam — AI for Education">
 <meta property="og:title" content="Photography Portfolio — Avish Ramgolam">
-<meta property="og:description" content="Landscape, street, portrait and macro photography from Mauritius. Winner of the Insight Photography Contest (2009).">
+<meta property="og:description" content="Coastline, street and nature photography from Mauritius. Winner of the Insight Photography Contest (2009).">
 <meta property="og:url" content="https://www.avishramgolam.com/photography.html">
 <meta property="og:image" content="https://www.avishramgolam.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -32,7 +31,9 @@
 <meta name="twitter:description" content="Landscape, street, portrait and macro photography from Mauritius.">
 <meta name="twitter:image" content="https://www.avishramgolam.com/assets/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='55' font-family='monospace' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='55' font-family='monospace' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="css/styles.css">
 
 <!-- ==================== STRUCTURED DATA (JSON-LD) ==================== -->
@@ -41,11 +42,11 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ImageGallery",
-      "@id": "https://www.avishramgolam.com/photography.html#gallery",
+      "@type": "WebPage",
+      "@id": "https://www.avishramgolam.com/photography.html#webpage",
       "url": "https://www.avishramgolam.com/photography.html",
-      "name": "Photography Portfolio — Avish Ramgolam",
-      "description": "Landscape, street, portrait, macro and nature photography from Mauritius by Avish Ramgolam, winner of the Insight Photography Contest (2009).",
+      "name": "Photography — Avish Ramgolam",
+      "description": "Landscape, street and nature photography from Mauritius by Avish Ramgolam, winner of the Insight Photography Contest (2009).",
       "inLanguage": "en",
       "author": { "@id": "https://www.avishramgolam.com/#person" },
       "creator": { "@id": "https://www.avishramgolam.com/#person" },
@@ -144,26 +145,50 @@
       <h1 id="photo-heading" class="section-title reveal">Photography</h1>
       <p class="reveal photo-hero-lede">
         Photography, robotics and gardening are what keep me grounded outside the
-        classroom and the codebase. This selection is a placeholder gallery — swap the
-        tiles in <code>js/photography.js</code> for your own shots whenever you're ready.
-        In 2009 I won the <strong>Insight Photography Contest</strong>, Mauritius.
+        classroom and the codebase. I have been photographing Mauritius — its
+        coastline, its streets and the small details most people walk past — since
+        my student days, and in 2009 I won the
+        <strong>Insight Photography Contest</strong>, Mauritius.
       </p>
     </div>
   </section>
 
-  <section class="section" aria-label="Photography gallery">
+  <section class="section" aria-labelledby="subjects-heading">
     <div class="container">
-      <div class="gallery-controls reveal" role="group" aria-label="Filter photography by category">
-        <button class="filter-btn active" data-filter="all" type="button">All</button>
-        <button class="filter-btn" data-filter="landscape" type="button">Landscape</button>
-        <button class="filter-btn" data-filter="street" type="button">Street</button>
-        <button class="filter-btn" data-filter="portrait" type="button">Portrait</button>
-        <button class="filter-btn" data-filter="macro" type="button">Macro</button>
-        <button class="filter-btn" data-filter="nature" type="button">Nature</button>
+      <h2 id="subjects-heading" class="section-title reveal">What I photograph</h2>
+      <div class="pillar-grid">
+        <article class="pillar-card reveal">
+          <h3>Coastline &amp; landscape</h3>
+          <p>
+            The south coast around Souillac — basalt cliffs, the Indian Ocean in bad
+            weather, and the light in the half hour before the sun clears the horizon.
+          </p>
+        </article>
+        <article class="pillar-card reveal">
+          <h3>Street &amp; everyday Mauritius</h3>
+          <p>
+            Markets, roadsides and the ordinary rhythm of island life — the frames that
+            say more about a place than its postcards do.
+          </p>
+        </article>
+        <article class="pillar-card reveal">
+          <h3>Nature &amp; close-up</h3>
+          <p>
+            An extension of the gardening: leaves, insects and textures photographed
+            close enough that they stop looking like themselves.
+          </p>
+        </article>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid" aria-live="polite">
-        <!-- Populated by js/photography.js -->
+      <div class="gallery-note reveal">
+        <h2>The gallery is being digitised</h2>
+        <p>
+          Much of this work predates my habit of keeping everything backed up, so I'm
+          scanning and sorting the archive before putting it online. If you'd like to
+          see particular work in the meantime — or you're after a photographer in
+          Mauritius — please
+          <a href="index.html#contact">get in touch</a>.
+        </p>
       </div>
     </div>
   </section>
@@ -201,18 +226,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <div class="lightbox-backdrop" data-lb-close></div>
-  <button class="lightbox-btn lightbox-close" id="lightboxClose" type="button" aria-label="Close">✕</button>
-  <button class="lightbox-btn lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">‹</button>
-  <button class="lightbox-btn lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
-  <figure class="lightbox-figure" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <div class="lightbox-image" id="lightboxImage"></div>
-    <figcaption id="lightboxCaption"></figcaption>
-  </figure>
-</div>
-
 <script src="js/main.js" defer></script>
-<script src="js/photography.js" defer></script>
 </body>
 </html>

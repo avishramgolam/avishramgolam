@@ -1,62 +1,71 @@
 /*!
- * Photography gallery + lightbox.
- * Sample/placeholder tiles rendered with CSS gradients (no image files yet) —
- * replace the `photos` array below with real photos when ready:
- *   { title, category, year, gradient: 'linear-gradient(...)', icon: '🏔️' }
- * or point `image` at a real file path (e.g. 'assets/photography/dune.jpg')
- * and the lightbox/grid will use it instead of the gradient placeholder.
+ * Photography gallery + lightbox — TEMPLATE, currently unused.
+ *
+ * The live photography page does not render a gallery yet, so photography.html
+ * does not load this file. It is kept here ready for real photographs.
+ *
+ * To switch the gallery on:
+ *   1. Put your images in assets/photography/ (plus a smaller *-thumb.jpg each).
+ *   2. Fill in the `photos` array below. Every entry needs a real `src` and a
+ *      descriptive `alt` — the alt text is what gets a photo into image search,
+ *      so describe the actual photograph, not the filename.
+ *   3. In photography.html, restore the gallery container and lightbox markup,
+ *      and re-add <script src="js/photography.js" defer></script>.
+ *
+ * Deliberately empty: invented photo titles must never ship as if they were
+ * real work, because on a live page they misrepresent the portfolio.
  */
 (function () {
   'use strict';
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var photos = [
-    { title: 'Salt Pans at Dawn', category: 'landscape', year: '2009', icon: '🌅', gradient: 'linear-gradient(135deg,#f97316,#facc15)' },
-    { title: 'Souillac Coastline', category: 'landscape', year: '2011', icon: '🌊', gradient: 'linear-gradient(135deg,#0ea5e9,#22d3ee)' },
-    { title: 'Market Morning', category: 'street', year: '2010', icon: '🧺', gradient: 'linear-gradient(135deg,#f43f5e,#fb923c)' },
-    { title: 'Rush Hour, Port Louis', category: 'street', year: '2012', icon: '🚦', gradient: 'linear-gradient(135deg,#334155,#64748b)' },
-    { title: 'Portrait in Natural Light', category: 'portrait', year: '2013', icon: '🧑‍🎨', gradient: 'linear-gradient(135deg,#a855f7,#6366f1)' },
-    { title: 'The Craftsman', category: 'portrait', year: '2015', icon: '🛠️', gradient: 'linear-gradient(135deg,#b45309,#f59e0b)' },
-    { title: 'Dew on a Leaf', category: 'macro', year: '2014', icon: '🍃', gradient: 'linear-gradient(135deg,#16a34a,#4ade80)' },
-    { title: 'Insect Study', category: 'macro', year: '2016', icon: '🐝', gradient: 'linear-gradient(135deg,#ca8a04,#eab308)' },
-    { title: 'Sugarcane Fields', category: 'nature', year: '2017', icon: '🌾', gradient: 'linear-gradient(135deg,#84cc16,#22c55e)' },
-    { title: 'Storm Over the Lagoon', category: 'nature', year: '2019', icon: '⛈️', gradient: 'linear-gradient(135deg,#1e3a8a,#6366f1)' },
-    { title: 'Botanical Garden', category: 'nature', year: '2021', icon: '🌿', gradient: 'linear-gradient(135deg,#059669,#10b981)' },
-    { title: 'Insight Contest Winner', category: 'landscape', year: '2009', icon: '🏆', gradient: 'linear-gradient(135deg,#6366f1,#06b6d4)' }
-  ];
+  /* Example entry:
+   * { src: 'assets/photography/souillac-cliffs.jpg',
+   *   thumb: 'assets/photography/souillac-cliffs-thumb.jpg',
+   *   width: 1600, height: 1067,
+   *   alt: 'Basalt cliffs at Souillac with waves breaking at dawn',
+   *   title: 'Souillac Cliffs', category: 'landscape', year: '2011' }
+   */
+  var photos = [];
 
   document.addEventListener('DOMContentLoaded', function () {
     var grid = $('#galleryGrid');
-    if (!grid) return;
-
+    if (!grid || !photos.length) return;
     renderGrid(grid);
     initFilters(grid);
     initLightbox();
   });
 
+  /* Real <img> elements, so the photographs are indexable by image search. */
   function renderGrid(grid) {
     var frag = document.createDocumentFragment();
     photos.forEach(function (photo, index) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'photo-tile';
-      btn.setAttribute('data-category', photo.category);
-      btn.setAttribute('data-index', index);
-      btn.setAttribute('aria-label', 'Open photo: ' + photo.title);
+      btn.setAttribute('data-category', photo.category || '');
+      btn.setAttribute('aria-label', 'Open photo: ' + (photo.title || photo.alt || ''));
 
-      var bg = document.createElement('div');
-      bg.className = 'photo-tile-bg';
-      bg.style.background = photo.gradient;
-      bg.innerHTML = '<span style="font-size:2.4rem">' + photo.icon + '</span>';
+      var img = document.createElement('img');
+      img.src = photo.thumb || photo.src;
+      img.alt = photo.alt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (photo.width) img.width = photo.width;
+      if (photo.height) img.height = photo.height;
 
       var caption = document.createElement('div');
       caption.className = 'photo-tile-caption';
-      caption.innerHTML = '<strong>' + photo.title + '</strong><span>' + photo.category + ' · ' + photo.year + '</span>';
+      var strong = document.createElement('strong');
+      strong.textContent = photo.title || '';
+      var span = document.createElement('span');
+      span.textContent = [photo.category, photo.year].filter(Boolean).join(' · ');
+      caption.appendChild(strong);
+      caption.appendChild(span);
 
-      btn.appendChild(bg);
+      btn.appendChild(img);
       btn.appendChild(caption);
       btn.addEventListener('click', function () { openLightbox(index); });
       frag.appendChild(btn);
@@ -67,7 +76,6 @@
   function initFilters(grid) {
     var buttons = $$('.filter-btn');
     if (!buttons.length) return;
-
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         buttons.forEach(function (b) { b.classList.remove('active'); });
@@ -118,11 +126,14 @@
     var imageEl = $('#lightboxImage');
     var captionEl = $('#lightboxCaption');
     if (imageEl) {
-      imageEl.style.background = photo.gradient;
-      imageEl.innerHTML = '<span>' + photo.icon + '</span>';
+      imageEl.innerHTML = '';
+      var img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.alt || '';
+      imageEl.appendChild(img);
     }
     if (captionEl) {
-      captionEl.textContent = photo.title + ' — ' + photo.category + ', ' + photo.year;
+      captionEl.textContent = [photo.title, photo.category, photo.year].filter(Boolean).join(' — ');
     }
   }
 
@@ -155,7 +166,6 @@
       else if (e.key === 'ArrowLeft') step(-1);
     });
 
-    /* Basic touch swipe support */
     var touchStartX = null;
     lb.addEventListener('touchstart', function (e) {
       touchStartX = e.changedTouches[0].clientX;
