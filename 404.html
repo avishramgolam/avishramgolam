@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Page not found — Avish Ramgolam</title>
+<meta name="description" content="That page doesn't exist. Head back to the homepage of Avish Ramgolam, Computer Science educator and EdTech specialist.">
+<meta name="robots" content="noindex, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6366f1">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='55' font-family='monospace' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/styles.css">
+
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('theme');
+    if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+  document.documentElement.classList.add('js');
+})();
+</script>
+</head>
+<body>
+
+<main id="main">
+  <section class="error-page">
+    <div class="container">
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1>This page doesn't exist</h1>
+      <p>
+        The link may be out of date, or the address slightly off. Everything is
+        still a click away from the homepage.
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">Back to homepage</a>
+        <a href="/photography.html" class="btn btn-outline">Photography</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

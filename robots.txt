@@ -1,0 +1,6 @@
+# robots.txt — www.avishramgolam.com
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.avishramgolam.com/sitemap.xml
