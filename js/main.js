@@ -26,7 +26,31 @@
     initCommandPalette();
     initKonami();
     initHeroCanvas();
+    initVideoFacade();
   });
+
+  /* ---------------- Click-to-load video ----------------
+     Keeps the page free of third-party requests and cookies until the
+     visitor actually asks for the video. */
+  function initVideoFacade() {
+    $$('.video-embed[data-video-id]').forEach(function (wrap) {
+      var btn = $('.video-play', wrap);
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var id = wrap.getAttribute('data-video-id');
+        if (!id || !/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+        var frame = document.createElement('iframe');
+        /* youtube-nocookie avoids tracking cookies for viewers who never click through. */
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        frame.title = wrap.getAttribute('data-video-title') || 'Video';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.setAttribute('allowfullscreen', '');
+        wrap.innerHTML = '';
+        wrap.appendChild(frame);
+      });
+    });
+  }
 
   function setYear() {
     var el = $('#year');
@@ -347,6 +371,7 @@
       { label: 'Education', href: base + '#education' },
       { label: 'Skills', href: base + '#skills' },
       { label: 'Achievements', href: base + '#achievements' },
+      { label: 'Research & media', href: base + '#research-media' },
       { label: 'FAQ', href: base + '#faq' },
       { label: 'Photography', href: 'photography.html' },
       { label: 'Contact', href: base + '#contact' },

@@ -322,6 +322,60 @@ html.js .reveal.in-view { opacity: 1; transform: translateY(0); }
 .pillar-card h3 { margin: 0 0 10px; font-size: 1.12rem; }
 .pillar-card p { color: var(--text-muted); margin: 0; font-size: .95rem; }
 
+/* ---------- Research & media ---------- */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: start; }
+.media-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.media-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.media-card > p { color: var(--text-muted); margin: 0 0 18px; font-size: .95rem; }
+.media-fallback { margin: 14px 0 0; font-size: .88rem; }
+.media-fallback a { color: var(--accent); font-weight: 600; }
+.media-fallback a:hover { text-decoration: underline; }
+
+/* Click-to-load video: nothing is requested from YouTube until activated. */
+.video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--bg-alt)), color-mix(in srgb, var(--accent-2) 22%, var(--bg-alt)));
+  border: 1px solid var(--border);
+}
+.video-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.video-play:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.video-play-icon {
+  width: 62px; height: 62px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  margin-bottom: 4px;
+  transition: transform var(--transition);
+}
+.video-play:hover .video-play-icon { transform: scale(1.07); }
+.video-play-label { font-weight: 700; font-size: 1rem; }
+.video-play-note { font-size: .78rem; color: var(--text-muted); }
+
 /* ---------- Gallery note / empty state ---------- */
 .gallery-note {
   margin-top: 36px;
